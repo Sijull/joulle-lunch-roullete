@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joulle 🎰 – Lunch Roulette</title>
+  <meta name="description" content="Stop arguing. Spin the wheel. Joulle picks your lunch restaurant so you don't have to." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <!-- ── NAV ──────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">🎰</span>
+      <span class="nav-title">Joulle</span>
+    </div>
+    <div class="nav-links">
+      <a href="#roulette" class="nav-link active" id="nav-roulette">Spin</a>
+      <a href="#restaurants" class="nav-link" id="nav-restaurants">Restaurants</a>
+    </div>
+  </nav>
+
+  <!-- ── ROULETTE SCREEN ──────────────────────────────────── -->
+  <section class="screen" id="screen-roulette">
+
+    <header class="hero">
+      <h1 class="hero-title">Lunch <span class="gradient-text">Roulette</span></h1>
+      <p class="hero-sub">Stop arguing. Spin the wheel. 🍜</p>
+    </header>
+
+    <!-- Slot machine animation area -->
+    <div class="slot-wrapper" id="slot-wrapper" aria-live="polite">
+      <div class="slot-machine" id="slot-machine">
+        <div class="slot-reel" id="slot-reel">
+          <!-- Cards injected by JS during animation -->
+          <div class="slot-placeholder">
+            <span class="slot-icon">🎲</span>
+            <span class="slot-hint">Hit spin to discover your lunch!</span>
+          </div>
+        </div>
+        <div class="slot-gradient slot-gradient-top"></div>
+        <div class="slot-gradient slot-gradient-bottom"></div>
+      </div>
+    </div>
+
+    <!-- Spin button -->
+    <div class="spin-controls">
+      <button class="btn-spin" id="btn-spin" aria-label="Spin the roulette">
+        <span class="btn-spin-icon">🎰</span>
+        <span class="btn-spin-text">SPIN!</span>
+      </button>
+    </div>
+
+    <!-- Result card (hidden until spin completes) -->
+    <div class="result-card" id="result-card" hidden>
+      <div class="result-badge">🍽️ Today's Pick</div>
+      <h2 class="result-name" id="result-name"></h2>
+      <p class="result-location" id="result-location"></p>
+      <div class="result-tags" id="result-tags"></div>
+      <p class="result-description" id="result-description"></p>
+      <button class="btn-respin" id="btn-respin">
+        ↩ Pick Another
+      </button>
+    </div>
+
+  </section>
+
+  <!-- ── RESTAURANT LIST SCREEN ───────────────────────────── -->
+  <section class="screen hidden" id="screen-restaurants">
+    <header class="page-header">
+      <h1>Restaurants</h1>
+      <p class="page-sub">Manage your lunch spots</p>
+    </header>
+    <div class="resto-list-empty" id="resto-list-placeholder">
+      <span>🍽️</span>
+      <p>Loading restaurants…</p>
+    </div>
+    <!-- Populated by phase 2 CRUD module -->
+  </section>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

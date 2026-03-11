@@ -1,0 +1,124 @@
+[
+    {
+        "name": "Jing Paradise Chinese Fine Dining",
+        "location": "Jl. Dr. Setiabudi No. 269-275",
+        "tags": [
+            "chinese",
+            "halal-certified",
+            "dim sum",
+            "seafood",
+            "fine dining",
+            "peking duck"
+        ],
+        "description": "Upscale halal Chinese food located inside Grand Mercure Bandung."
+    },
+    {
+        "name": "Dapoer Pandan Wangi",
+        "location": "Jl. Patuha No. 38",
+        "tags": [
+            "sundanese",
+            "indonesian",
+            "terong mbe",
+            "ayam goreng",
+            "family-friendly"
+        ],
+        "description": "A legendary spot for authentic Sundanese flavors, famous for their eggplant dishes."
+    },
+    {
+        "name": "Quali Djadoel",
+        "location": "Multiple Locations (Mall-based)",
+        "tags": [
+            "fried rice",
+            "chinese",
+            "nasi goreng",
+            "halal",
+            "comfort food"
+        ],
+        "description": "Specializes in various types of Chinese-style halal fried rice and stir-fry."
+    },
+    {
+        "name": "Kampung Daun Culture Gallery & Cafe",
+        "location": "Jl. Villa Triniti, Lembang",
+        "tags": [
+            "sundanese",
+            "traditional",
+            "nature",
+            "nasi liwet",
+            "satay"
+        ],
+        "description": "A destination restaurant offering private huts (saung) and a waterfall view."
+    },
+    {
+        "name": "Restoran 499",
+        "location": "Jl. Jend. Ahmad Yani No. 687",
+        "tags": [
+            "chinese",
+            "halal",
+            "legendary",
+            "fuyunghai",
+            "capcay"
+        ],
+        "description": "A long-standing local favorite for halal Chinese-Indonesian comfort food."
+    },
+    {
+        "name": "Raja Rasa",
+        "location": "Jl. Setraria No. 1",
+        "tags": [
+            "seafood",
+            "sundanese",
+            "indonesian",
+            "grilled fish",
+            "family-friendly"
+        ],
+        "description": "Well-known for its fresh seafood and traditional Sundanese 'liwet' rice."
+    },
+    {
+        "name": "Sawasdee Thai Restaurant",
+        "location": "Jl. Mekar Utama I No. 10",
+        "tags": [
+            "thai",
+            "halal",
+            "tom yum",
+            "mango sticky rice",
+            "asian fusion"
+        ],
+        "description": "A cozy hidden gem serving authentic and halal Thai cuisine."
+    },
+    {
+        "name": "Hummingbird Eatery & Space",
+        "location": "Jl. Progo No. 14",
+        "tags": [
+            "western",
+            "cafe",
+            "pasta",
+            "crepes",
+            "brunch",
+            "halal-friendly"
+        ],
+        "description": "A trendy, aesthetic cafe popular for its western-style brunch and desserts."
+    },
+    {
+        "name": "Toko You",
+        "location": "Jl. Hasanudin No. 12",
+        "tags": [
+            "legendary",
+            "vintage",
+            "noodles",
+            "halal",
+            "indonesian"
+        ],
+        "description": "Operating since the 1940s, famous for homemade noodles and a nostalgic vibe."
+    },
+    {
+        "name": "Spice Affair Bandung",
+        "location": "Jl. Sukajadi No. 186",
+        "tags": [
+            "indian",
+            "halal",
+            "biryani",
+            "tandoori",
+            "fusion"
+        ],
+        "description": "A premium spot for those seeking authentic and halal North Indian flavors."
+    }
+]

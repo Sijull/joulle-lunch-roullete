@@ -1,0 +1,532 @@
+/* ═══════════════════════════════════════════════════════════
+   Joulle – Lunch Roulette ·  Design System + All Styles
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Google Font ──────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ─── Tokens ────────────────────────────────────────────────── */
+:root {
+  /* Colors */
+  --clr-bg:        #0d0d14;
+  --clr-surface:   #15151f;
+  --clr-surface2:  #1e1e2e;
+  --clr-border:    rgba(255,255,255,0.07);
+  --clr-text:      #e8e8f0;
+  --clr-text-muted:#8888a8;
+
+  --clr-accent1:   #ff6b6b;
+  --clr-accent2:   #f7c948;
+  --clr-accent3:   #48cfad;
+  --clr-purple:    #a855f7;
+
+  --gradient-main: linear-gradient(135deg, #ff6b6b 0%, #f7c948 50%, #48cfad 100%);
+  --gradient-btn:  linear-gradient(135deg, #ff6b6b, #f7c948);
+  --gradient-card: linear-gradient(160deg, #1e1e2e, #13131d);
+
+  /* Spacing */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2.5rem;
+  --space-2xl: 4rem;
+
+  /* Radius */
+  --radius-sm:  8px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast:    150ms;
+  --dur-normal:  300ms;
+  --dur-slow:    600ms;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Subtle animated background gradient */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -20%, rgba(255,107,107,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 120%, rgba(72,207,173,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(168,85,247,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body > * { position: relative; z-index: 1; }
+
+/* ─── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-xl);
+  background: rgba(13,13,20,0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--clr-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+}
+
+.nav-logo { font-size: 1.5rem; }
+
+.nav-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.nav-link {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--clr-text-muted);
+  transition: color var(--dur-fast), background var(--dur-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--clr-text);
+  background: var(--clr-surface2);
+}
+
+/* ─── Screen routing ─────────────────────────────────────────── */
+.screen { min-height: calc(100vh - 65px); }
+.screen.hidden { display: none; }
+
+/* ─── Hero ───────────────────────────────────────────────────── */
+.hero {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-xl) var(--space-lg);
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.gradient-text {
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  margin-top: var(--space-sm);
+  font-size: 1.15rem;
+  color: var(--clr-text-muted);
+  font-weight: 400;
+}
+
+/* ─── Slot Machine ───────────────────────────────────────────── */
+.slot-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--space-xl);
+  margin: var(--space-lg) 0;
+}
+
+.slot-machine {
+  position: relative;
+  width: min(520px, 100%);
+  height: 200px;
+  border-radius: var(--radius-lg);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  overflow: hidden;
+  box-shadow:
+    0 0 40px rgba(255,107,107,0.08),
+    0 20px 60px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.slot-reel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  will-change: transform;
+}
+
+/* Gradient overlays (top & bottom fade) */
+.slot-gradient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 60px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.slot-gradient-top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--clr-surface), transparent);
+}
+
+.slot-gradient-bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--clr-surface), transparent);
+}
+
+/* Individual slot card */
+.slot-card {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md) var(--space-lg);
+  flex-shrink: 0;
+}
+
+.slot-card-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: var(--gradient-btn);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.slot-card-location {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--clr-text-muted);
+  text-align: center;
+}
+
+/* Placeholder (idle state) */
+.slot-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: var(--space-sm);
+}
+
+.slot-icon {
+  font-size: 3rem;
+  filter: grayscale(0.3);
+  animation: float 3s ease-in-out infinite;
+}
+
+.slot-hint {
+  font-size: 0.9rem;
+  color: var(--clr-text-muted);
+  text-align: center;
+}
+
+/* Spin animation: reel scrolls up */
+@keyframes reelSpin {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(var(--reel-height)); }
+}
+
+/* Float idle animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* Slot machine win flash */
+@keyframes winFlash {
+  0%, 100% { box-shadow: 0 0 40px rgba(247,201,72,0.08), 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04); }
+  50%       { box-shadow: 0 0 60px rgba(247,201,72,0.35), 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06); }
+}
+
+.slot-machine.spinning {
+  border-color: rgba(255,107,107,0.3);
+}
+
+.slot-machine.winner {
+  animation: winFlash 0.4s ease-in-out 3;
+  border-color: rgba(247,201,72,0.5);
+}
+
+/* ─── Spin Controls ─────────────────────────────────────────── */
+.spin-controls {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-md) var(--space-xl);
+}
+
+.btn-spin {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-2xl);
+  background: var(--gradient-btn);
+  color: #1a0a00;
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-normal),
+    opacity var(--dur-fast);
+  box-shadow: 0 4px 30px rgba(255,107,107,0.4), 0 2px 8px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-spin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+
+.btn-spin:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 40px rgba(255,107,107,0.55), 0 4px 16px rgba(0,0,0,0.4);
+}
+
+.btn-spin:hover:not(:disabled)::after { opacity: 1; }
+
+.btn-spin:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: 0 2px 16px rgba(255,107,107,0.3);
+}
+
+.btn-spin:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-spin-icon {
+  font-size: 1.4rem;
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.btn-spin:not(:disabled):hover .btn-spin-icon {
+  transform: rotate(30deg) scale(1.15);
+}
+
+/* Spinning state shake */
+@keyframes btnShake {
+  0%, 100% { transform: translateX(0); }
+  20%  { transform: translateX(-3px) rotate(-2deg); }
+  40%  { transform: translateX(3px) rotate(2deg); }
+  60%  { transform: translateX(-2px) rotate(-1deg); }
+  80%  { transform: translateX(2px) rotate(1deg); }
+}
+
+.btn-spin.spinning .btn-spin-icon {
+  animation: btnShake 0.5s ease-in-out infinite;
+}
+
+/* ─── Result Card ────────────────────────────────────────────── */
+.result-card {
+  max-width: 520px;
+  margin: var(--space-lg) auto var(--space-2xl);
+  padding: var(--space-xl);
+  background: var(--gradient-card);
+  border: 1px solid rgba(247,201,72,0.25);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 0 50px rgba(247,201,72,0.07),
+    0 24px 64px rgba(0,0,0,0.5);
+  animation: cardReveal 0.6s var(--ease-spring);
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  background: rgba(247,201,72,0.12);
+  border: 1px solid rgba(247,201,72,0.25);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--clr-accent2);
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.result-name {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: var(--space-xs);
+  background: linear-gradient(135deg, #fff 60%, #f7c948);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.result-location {
+  font-size: 0.9rem;
+  color: var(--clr-text-muted);
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.result-location::before { content: '📍'; font-size: 0.85rem; }
+
+.result-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.tag {
+  padding: 3px 12px;
+  background: rgba(168,85,247,0.12);
+  border: 1px solid rgba(168,85,247,0.25);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #c084fc;
+  text-transform: lowercase;
+}
+
+.result-description {
+  font-size: 0.95rem;
+  color: var(--clr-text-muted);
+  line-height: 1.7;
+  margin-bottom: var(--space-lg);
+}
+
+.btn-respin {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  color: var(--clr-text-muted);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+
+.btn-respin:hover {
+  background: var(--clr-surface2);
+  color: var(--clr-text);
+  border-color: rgba(255,255,255,0.15);
+  transform: translateY(-1px);
+}
+
+/* ─── Page Header (Restaurant screen) ───────────────────────── */
+.page-header {
+  padding: var(--space-2xl) var(--space-xl) var(--space-lg);
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.page-sub {
+  color: var(--clr-text-muted);
+  font-size: 1rem;
+  margin-top: var(--space-xs);
+}
+
+/* Placeholder text for empty states */
+.resto-list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-2xl);
+  color: var(--clr-text-muted);
+  font-size: 1rem;
+}
+
+.resto-list-empty span { font-size: 3rem; }
+
+/* ─── Utility ─────────────────────────────────────────────────── */
+.hidden  { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip: rect(0,0,0,0);
+  overflow: hidden;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .navbar { padding: var(--space-md); }
+  .hero   { padding: var(--space-xl) var(--space-md) var(--space-md); }
+  .hero-title { font-size: 2.2rem; }
+  .slot-machine { height: 170px; }
+  .slot-card    { min-height: 170px; }
+  .slot-card-name { font-size: 1.15rem; }
+  .spin-controls { padding: var(--space-md); }
+  .btn-spin { padding: var(--space-md) var(--space-xl); font-size: 1rem; }
+  .result-card { margin: var(--space-md); padding: var(--space-lg); }
+  .result-name { font-size: 1.4rem; }
+}
